@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Dog Adoption</title>
+        <style>
+            body {
+                background: linear-gradient(45deg,#49ffc6,#0096bc,#002168);
+                font-family:'Gill Sans', 'Gill Sans MT', 'Calibri', 'Trebuchet MS', sans-serif;
+            }
+            .maincontainer {
+                max-width:1100px;
+                margin:0 auto;
+                background:white;
+                box-shadow:0 20px 60px rgba(0,0,0,0.3);
+                border-radius:20px;
+
+            }
+            .maincontent {
+                display:grid;
+                grid-template-columns: 1fr 1fr;
+                gap:30px;
+            }
+            .formsection {
+                background-color: rgb(255, 255, 255);
+                border-radius:15px;
+                padding:25px;
+                box-shadow:0 5px 15px rgba(0,0,0,0.08);
+            }
+            header {
+               border-bottom: 2px solid rgb(118, 118, 211); 
+               margin-bottom:25px;
+            }
+            h1 {
+                color:rgb(51, 51, 197);
+            }
+            .ptitle {
+                color:rgb(100, 100, 100);
+            }
+            .formgroup {
+                margin-bottom:15px;
+            }
+            label {
+                display:block;
+                margin-bottom:8px;
+                font-weight:500;
+                color:rgb(32, 32, 106);
+            }
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="number"],
+        select,
+        textarea {
+            width:95%;
+            padding: 10px 15px;
+            border: 2px solid rgb(214, 214, 214);
+            border-radius:10px;
+            font-size:1em;
+            transition:all 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="tel"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline:none;
+            border-color:rgb(32, 32, 106);
+            box-shadow: 0 0 0 3px rgba(10, 0, 83, 0.1);
+        }
+        .radiobuttongroup, .checkboxgroup {
+            display:flex;
+            gap:15px;
+            margin-top:10px;
+        }
+        .submit {
+            width:100%;
+            background: linear-gradient(45deg,#002168,#49ffc6,#0096bc);
+            border:none;
+            border-radius:10px;
+            padding:5px;
+            font-size:1em
+        }
+        .cardsection {
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            margin:0;
+            background-color:rgb(235, 235, 235);
+        }
+        .card {
+            background-color:white;
+            padding:35px;
+            border-radius:15px;
+            display:grid;
+            place-self: center;
+        }
+        .imgdog {
+            width:70px;
+            height:70px;
+            border-radius:50%;
+            border: 4px solid rgb(65, 114, 250);
+            display:block;
+            margin-left:auto;
+            margin-right:auto;
+        }
+        h3 {
+            text-align:center;
+        }
+        span {
+            color:#0fb8e2;
+        }
+        .cardp {
+            padding:0px;
+        }
+        .spans {
+            background-color: #44daff50;
+            padding:7px;
+            border-radius:15px;
+            margin:10px;
+        }
+        .spangroup, .radiogroup {
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+        .message {
+            padding:15px;
+            border-radius:10px;
+            margin:15px 0;
+        }
+        .message-error {
+            background:whitesmoke;
+            color:rgb(255, 0, 0);
+            border: 2px solid lightpink;
+            font-size:20px;
+        }
+        .message-alert {
+            background:whitesmoke;
+            color:rgb(116, 6, 116);
+            border: 2px solid lightpink;
+            font-size:20px;
+        }
+        .message-info {
+            background:whitesmoke;
+            color:rgb(6, 28, 116);
+            border: 2px solid lightpink;
+            font-size:20px;
+        }
+        .message-success {
+            background:whitesmoke;
+            color:rgb(10, 116, 6);
+            border: 2px solid lightpink;
+            font-size:20px;
+        }
+        </style>
+        <!-- show massage area (not correct term) under on the doggie card -->
+    </head>
+    <body>
+        <div class="maincontainer">
+            <div class="maincontent">
+                <section class="formsection">            
+            <header>
+                <h1>🐾Advanced Pet Adoption <br> Form</h1>
+                <p class="ptitle">Complete details for responsible adoption</p>
+            </header>
+                <div class="formgroup">               
+                    <label for="adoptname">
+                        Owner / Adopter Name 
+                    </label>
+                    <input type="text" id="adoptname" placeholder="Enter your full name" required>
+                </div>
+                <div class="formgroup">
+                    <label for="adoptemail">
+                        Email
+                    </label>
+                    <input type="email" id="adoptemail" placeholder="youremail@gmail.com" required>
+                </div>
+                <div class="formgroup">
+                    <label for="adoptphone">
+                        Phone Number
+                    </label> 
+                    <input type="tel" id="adoptphone" placeholder="+123-456-7890" required>
+                </div>
+                <div class="formgroup">
+                    <label for="petname">
+                        Pet Name
+                    </label>
+                    <input type="text" id="petname" placeholder="Enter your pet's name" required>
+                </div> 
+                <div class="formgroup">
+                    <label for="animal">
+                        Pet Type
+                    </label>
+                    <select id="animal">
+                        <option id="dog">Dog $500</option>
+                        <option id="cat">Cat $400</option>
+                        <option id="bird">Bird $400</option>
+                        <option id="fish">Fish $100</option>
+                        <option id="rabbit">Rabbit $300</option>
+                        <option id="lizard">Lizard $150</option>
+                    </select>
+                </div> 
+                <div class="formgroup">
+                    <label>
+                        Pet Gender:
+                    </label>
+                    <div class="radiobuttongroup" id="radiobuttongroup">
+                            <input type="radio" name="gender" id="female" value="female">
+                            <label for="female">
+                               Female
+                            </label>
+                            <input type="radio" name="gender" id="male" value="male">
+                            <label for="male">
+                                Male
+                            </label>
+                    </div>
+                </div>  
+                <div class="formgroup">
+                    <label for="petage">
+                        Pet Age (Years)
+                    </label> 
+                    <input type="number" id="petage" class="petage" placeholder="Enter an age" min="1" max="20" required>
+                </div>   
+                <div class="formgroup">
+                    <label class="traits">
+                        Personality Traits
+                    </label>
+                    <div class="checkboxgroup" id="checkboxgroup">
+                            <input type="checkbox" name="personality" id="friendly" value="friendly">
+                            <label class="friendly">
+                                Friendly
+                            </label>
+                            <input type="checkbox" name="personality" id="relaxed" value="relaxed">
+                            <label class="relaxed">
+                                Relaxed
+                            </label>
+                            <input type="checkbox" name="personality" id="trained" value="trained">
+                            <label class="trained">
+                                Trained
+                            </label>
+                            <input type="checkbox" name="personality" id="playful" value="playful">
+                            <label class="playful">
+                                Playful
+                            </label>
+                            <input type="checkbox" name="personality" id="wild" value="wild">
+                            <label class="wild">
+                                Wild
+                            </label>
+                    </div>
+                </div>
+                <div class="formgroup">
+                    <label class="vacc">
+                        Vaccination Status
+                    </label>
+                    <div class="checkboxgroup" id="checkboxgroup">
+                            <input type="checkbox" name="vacctype" id="rabies" value="rabies">
+                            <label class="rabies">
+                                Rabies
+                            </label>
+                            <input type="checkbox" name="vacctype" id="DHPP" value="DHPP">
+                            <label class="DHPP">
+                                DHPP
+                            </label>
+                            <input type="checkbox" name="vacctype" id="parvo" value="parvo">
+                            <label class="parvo">
+                                Parvo
+                            </label>
+                    </div>
+                </div> 
+                <div class="formgroup">
+                    <label>
+                        Licensed / Registered
+                    </label>
+                    <div class="radiobuttongroup" id="radiobuttongroup">
+                            <input type="radio" name="answer" id="yes" value="yes">
+                            <label for="yes">
+                               Yes
+                            </label>
+                            <input type="radio" name="answer" id="no" value="no">
+                            <label class="no">
+                                No
+                            </label>
+                    </div>
+                </div>
+                <div class="formgroup">
+                    <label>Why do you want to adopt?</label>
+                    <textarea class="messa" id="reason">
+
+                    </textarea>
+                </div> 
+                <div class="formgroup">
+                    <label for="file">Upload a pet image</label>
+                    <input type="file" id="file" name="file">
+                </div>
+                <div class="formgroup">
+                    <button onclick="submitform()" class="submit"> Submit</button>
+                </div>                                                                                                                                               
+                </section>
+                <section class="cardsection">
+                    <div class="card">
+                    <img src="https://media.istockphoto.com/id/1344600453/vector/cute-cartoon-bernese-mountain-dog-face.jpg?s=612x612&w=0&k=20&c=8LC0-N04kkoaj78nbbec4izFyx-HUZgDrTGIG_0OHSg=" class="imgdog">
+                    <h3 id="pname"></h3>
+                    <h1 class="owner" id="owner"></h1>
+                    <p class="cardp" id="cardp"></p>
+                    <div class="sectiontitle"> Preferences</div>
+                        <div class="radiogroup">
+                            <div id="prefsradio">
+                            </div>
+                        </div>
+                    <div class="sectiontitle"> Traits & Health</div>
+                        <div class="spangroup">
+                            <div id="tags">
+                            </div>
+                        </div>
+                    <!-- radio buttons different div -->
+                    <label for="cardreason"> Reason for Adoption: </label>
+                    <p id="cardreason"> </p>
+                    <div id="messagearea">
+                        
+                    </div>
+                    </div>
+                </section>
+            </div>    
+        </div>
+        <script>
+            function submitform(){
+                var name=document.getElementById("adoptname").value;
+                var email=document.getElementById("adoptemail").value;
+                var tel=document.getElementById("adoptphone").value;
+                var petname=document.getElementById("petname").value;
+                var animal=document.getElementById("animal").value;
+                var petage=document.getElementById("petage").value;
+                if (name=="" || email=="" || tel=="" || petname==""){   
+                    showMessage("Stop trying to steal Pets", "alert");
+                    return;
+                }
+                if (email.indexOf("@") == -1){
+                    showMessage("Enter a valid email", "error");
+                    return;
+                }
+                document.getElementById("owner").innerText = "Owner: " + name;
+                document.getElementById("pname").innerText = petname;
+                document.getElementById("cardp").innerText = animal + "| " + "Age: "+ petage + "yrs";
+                document.getElementById("cardreason").innerText = document.getElementById("reason").value;
+                // innerText and innerHtml once var created (not stored, not changing) you have to go to the next line and write changing of html
+                const tags=document.getElementById("tags");
+                tags.innerHTML = "";
+                document.querySelectorAll("input[type=checkbox]:checked").forEach(check=>{
+                    tags.innerHTML += `<span class="spans">${check.value}</span>`;
+                });
+                const prefsradio=document.getElementById("prefsradio");
+                prefsradio.innerHTML = "";
+                document.querySelectorAll("input[type=radio]:checked").forEach(check=>{
+                    prefsradio.innerHTML += `<span class="spans">${check.value}</span>`;
+                });
+            } 
+            function showMessage(text, type){
+                document.getElementById("messagearea").innerHTML="<div class='message message-"+ type +"'>"+ text + "</div>";
+                setTimeout(()=>{document.getElementById("messagearea").innerHTML=""},5000);
+            }
+        </script>
+    </body>
+</html>
